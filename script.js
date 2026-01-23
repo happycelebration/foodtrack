@@ -1,12 +1,12 @@
-// Supabase init
+
 const supabaseUrl = "https://gujeuhdclldnrbpkjgdq.supabase.co";
 const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd1amV1aGRjbGxkbnJicGtqZ2RxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg5NzIzMzQsImV4cCI6MjA3NDU0ODMzNH0.sSj0_pYanw7Prd_Sj_tUrRE8zEO20QBJOmrTR54pbEI";
 const supabase = supabase.createClient(supabaseUrl, supabaseKey);
 
 const container = document.getElementById("cards-container");
 
-// Generate today's card
-const today = new Date().toISOString().split("T")[0]; // yyyy-mm-dd
+
+const today = new Date().toISOString().split("T")[0]; 
 createCard("Day", today);
 createCard("Night", today);
 
@@ -37,7 +37,7 @@ async function createCard(type, date) {
   `;
   container.appendChild(card);
 
-  // Load saved images
+  
   await loadMeals(date, type, "apple");
   await loadMeals(date, type, "milk");
 }
@@ -57,12 +57,12 @@ async function uploadImage(date, elementId, mealName, input) {
 
   const { data: publicUrl } = supabase.storage.from("food-uploads").getPublicUrl(filePath);
 
-  // Save DB record
+  
   await supabase.from("meals").insert([
     { date: date, meal_name: mealName, photo_url: publicUrl.publicUrl }
   ]);
 
-  // Update UI
+  
   const mealDiv = document.getElementById(elementId);
   mealDiv.classList.add("eaten");
   mealDiv.querySelector("img").src = publicUrl.publicUrl;
